@@ -244,7 +244,7 @@ const mw2 = (() => {
   }
 
   function terribleClassScore(loadout) {
-    const { primary, secondary, perk2, perk3, equipment } = loadout;
+    const { primary, secondary, perk2, perk3, equipment, grenade } = loadout;
     const primaryAttachments = [loadout.primary1, loadout.primary2];
     const secondaryAttachments = [loadout.secondary1, loadout.secondary2];
     const attachments = [...primaryAttachments, ...secondaryAttachments].filter(Boolean);
@@ -254,6 +254,14 @@ const mw2 = (() => {
       item?.id === 'acog-scope' || item?.id === 'thermal-scope');
     if (scopedSmg) score += 6;
     if (secondary.group === 'Shotgun' && secondaryAttachments.some(item => item?.group === 'optic')) score += 2;
+
+    if (perk3.id !== 'steady-aim') {
+      if (primaryAttachments.some(item => item?.id === 'akimbo')) score += 5;
+      if (secondaryAttachments.some(item => item?.id === 'akimbo')) score += 5;
+    }
+
+    if (['tactical-insertion', 'blast-shield', 'throwing-knife'].includes(equipment.id)) score += 2;
+    if (grenade.id === 'smoke' && !attachments.some(item => item.id === 'thermal-scope')) score += 2;
 
     if (perk3.id === 'scrambler') {
       score += 3;

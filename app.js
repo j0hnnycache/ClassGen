@@ -8,6 +8,7 @@
   const lockCount = document.querySelector('#lock-count');
   const announcer = document.querySelector('#announcer');
   const blingFairness = document.querySelector('#bling-fairness');
+  const terribleClass = document.querySelector('#terrible-class-mode');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const template = document.querySelector('#slot-template');
   let current = mw2.initial;
@@ -174,7 +175,10 @@
 
   async function randomize() {
     if (rolling || mw2.slots.every(slot => !current[slot.id] || isHeld(slot.id))) return;
-    const next = mw2.roll(locks, Math.random, { blingFairness: blingFairness.checked });
+    const next = mw2.roll(locks, Math.random, {
+      blingFairness: blingFairness.checked,
+      terribleClass: terribleClass.checked,
+    });
     const slotsToRoll = mw2.slots.filter(slot => !isHeld(slot.id) && (current[slot.id] || next[slot.id]));
     if (reducedMotion.matches) {
       for (const slot of slotsToRoll) show(cards.get(slot.id), next[slot.id]);

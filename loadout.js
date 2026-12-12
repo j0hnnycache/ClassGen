@@ -229,8 +229,8 @@ const mw2 = (() => {
     return locks.size > 0 && !locks.has('perk1') && perkChoices(locks).length === 1;
   }
 
-  function roll(locks, random = Math.random, { blingFairness = true } = {}) {
-    const { perk, primaryOptions, secondaryOptions } = pick(perkChoices(locks), random);
+  function pickClass(choices, locks, random, blingFairness) {
+    const { perk, primaryOptions, secondaryOptions } = pick(choices, random);
     const primaryChoice = pick(primaryOptions, random);
     const secondaryChoice = pick(secondaryOptions, random);
     const fillSlots = blingFairness && perk.id === 'bling-pro';
@@ -243,6 +243,52 @@ const mw2 = (() => {
       ...Object.fromEntries(independentSlots.map(({ id, pool }) =>
         [id, pick(eligible(pool, locks.get(id)), random)])),
     };
+  }
+
+  function terribleClassScore(loadout) {
+    const { primary, secondary, perk2, perk3, equipment } = loadout;
+    const primaryAttachments = [loadout.primary1, loadout.primary2];
+    const secondaryAttachments = [loadout.secondary1, loadout.secondary2];
+    const attachments = [...primaryAttachments, ...secondaryAttachments].filter(Boolean);
+    let score = 0;
+
+    const scopedSmg = primary.group === 'Submachine Gun' && primaryAttachments.some(item =>
+      item?.id === 'acog-scope' || item?.id === 'thermal-scope');
+    if (scopedSmg) score += 6;
+    if (secondary.group === 'Shotgun' && secondaryAttachments.some(item => item?.group === 'optic')) score += 2;
+
+    if (perk3.id === 'scrambler') {
+      score += 3;
+      const stealthy = perk2.id === 'cold-blooded' || attachments.some(item => item.id === 'silencer');
+      if (stealthy) score += 3;
+    }
+
+    if (primary.id === 'riot-shield' && (secondary.group === 'Launcher' || secondary.id === 'army-pack')) score += 5;
+    if (perk2.id === 'danger-close') {
+      const hasExplosives = secondary.group === 'Launcher' || ['frag', 'semtex', 'claymore', 'c4'].includes(equipment.id)
+        || attachments.some(item => item.id === 'grenade-launcher');
+      if (!hasExplosives) score += 2;
+    }
+
+    return score;
+  }
+
+  function roll(locks, random = Math.random, { blingFairness = true, terribleClass = false } = {}) {
+    const choices = perkChoices(locks);
+    let selected = pickClass(choices, locks, random, blingFairness);
+    if (!terribleClass) return selected;
+
+    // Compare complete rolls to favor awkward combinations while keeping all game rules in play.
+    let bestScore = terribleClassScore(selected);
+    for (let sample = 1; sample < 12; sample += 1) {
+      const candidate = pickClass(choices, locks, random, blingFairness);
+      const score = terribleClassScore(candidate);
+      if (score > bestScore) {
+        selected = candidate;
+        bestScore = score;
+      }
+    }
+    return selected;
   }
 
   const initial = {

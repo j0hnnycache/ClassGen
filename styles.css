@@ -180,6 +180,8 @@ h1 { font: 800 clamp(47px, 6.3vw, 90px)/.94 var(--heading); letter-spacing: -.01
   transition: background .15s ease, transform .15s ease;
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 23px; }
+.class-options { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.class-options .fairness-setting { position: static; }
 .roll-button:hover { background: #983a1c; }
 .roll-button:active:not([aria-disabled='true']) { transform: translateY(2px); }
 .roll-button[aria-disabled='true'] { cursor: default; }

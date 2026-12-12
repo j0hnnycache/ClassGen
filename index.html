@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e19">
+  <meta name="description" content="Randomize a multiplayer class for the original Modern Warfare 2 from 2009. Lock your favorite slots and roll the rest.">
+  <title>MW2 Class Generator | 2009 Multiplayer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="loadout.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#loadout">Skip to loadout</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="MW2 Class Generator, top of page">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong>MW2</strong>
+        <span class="brand-label">Class Generator</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#generator">Generator</a>
+        <a href="#killstreaks">Killstreaks</a>
+        <a href="#library">Loadout library <span aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="generator" aria-labelledby="title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="game-label">Modern Warfare 2 <span aria-hidden="true">/</span> 2009 Multiplayer</p>
+          <h1 id="title">Class Generator</h1>
+          <p class="intro">Roll a new class for your next match. Lock the slots you want to keep.</p>
+          <div class="hero-actions">
+            <button class="roll-button" type="button" data-roll>
+              <span class="shuffle-icon" aria-hidden="true"><i></i><i></i></span>
+              <span class="roll-label"><span data-roll-label>Randomize class</span></span>
+            </button>
+            <div class="fairness-setting">
+              <label>
+                <input id="bling-fairness" type="checkbox" checked aria-describedby="bling-fairness-tooltip">
+                Bling fairness
+              </label>
+              <button class="fairness-help" type="button" aria-label="About Bling fairness" aria-describedby="bling-fairness-tooltip">?</button>
+              <span class="fairness-tooltip" id="bling-fairness-tooltip" role="tooltip">When Bling Pro rolls, fill as many attachment slots as each weapon and your locks allow. Turn this off to let slots roll empty.</span>
+            </div>
+          </div>
+        </div>
+        <p class="map-credit"><span aria-hidden="true"></span> Highrise <b>·</b> Original multiplayer map</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="loadout" id="loadout" aria-labelledby="loadout-heading">
+        <div class="section-heading">
+          <h2 id="loadout-heading">Current loadout</h2>
+          <div class="lock-tools">
+            <span class="lock-total"><span class="padlock" aria-hidden="true"></span><span id="lock-count">0 locked</span></span>
+            <button class="clear-locks" id="clear-locks" type="button" disabled>Clear locks</button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="announcer" role="status" aria-atomic="true"></p>
+        <noscript><p>Enable JavaScript to use the generators and view the loadout library.</p></noscript>
+        <div class="weapon-grid" id="weapon-grid"></div>
+        <div class="field-grid">
+          <section aria-labelledby="gear-heading">
+            <h3 class="group-heading" id="gear-heading">Equipment &amp; grenades</h3>
+            <div class="gear-grid" id="gear-grid"></div>
+          </section>
+          <section aria-labelledby="perks-heading">
+            <h3 class="group-heading" id="perks-heading">Perks</h3>
+            <div class="perk-grid" id="perk-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="killstreaks" id="killstreaks" aria-labelledby="killstreak-heading">
+        <div class="section-heading killstreak-heading">
+          <div>
+            <h2 id="killstreak-heading">Killstreak generator</h2>
+            <p>Roll three rewards at different kill counts.</p>
+          </div>
+          <div class="killstreak-actions">
+            <div class="lock-tools">
+              <span class="lock-total"><span class="padlock" aria-hidden="true"></span><span id="killstreak-lock-count">0 locked</span></span>
+              <button class="clear-locks" id="clear-killstreak-locks" type="button" aria-label="Clear killstreak locks" disabled>Clear locks</button>
+            </div>
+            <button class="roll-button killstreak-roll" id="killstreak-roll" type="button">
+              <span class="shuffle-icon" aria-hidden="true"><i></i><i></i></span>
+              <span class="roll-label"><span data-roll-label>Randomize killstreaks</span></span>
+            </button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="killstreak-announcer" role="status" aria-atomic="true"></p>
+        <div class="killstreak-grid" id="killstreak-grid"></div>
+      </section>
+
+      <section class="library" id="library" aria-labelledby="library-heading">
+        <div class="section-heading library-heading">
+          <div>
+            <h2 id="library-heading">Loadout library</h2>
+            <p>Browse every option in the 2009 multiplayer roll pool.</p>
+          </div>
+          <a class="back-link" href="#generator">Back to generator <span aria-hidden="true">↑</span></a>
+        </div>
+        <div id="catalog"></div>
+        <details class="sources" id="sources">
+          <summary>Sources &amp; artwork</summary>
+          <p>Loadout options and killstreak requirements were checked against the original multiplayer lists and archived item guides. Game renders, menu icons, and the Highrise screenshot are from Call of Duty: Modern Warfare 2 (2009), by Infinity Ward and Activision.</p>
+          <ul>
+            <li><a href="https://web.archive.org/web/20110430221135/http://www.themodernwarfare2.com/mw2/multiplayer/weapons/">The Modern Warfare 2 multiplayer archive</a></li>
+            <li><a href="https://web.archive.org/web/20160314122814/http://callofduty.wikia.com/wiki/Create-A-Class#Call_of_Duty:_Modern_Warfare_2">Call of Duty Wiki’s archived Create-A-Class guide</a></li>
+            <li><a href="https://web.archive.org/web/20160314123144/http://callofduty.wikia.com/wiki/Bling">Call of Duty Wiki’s archived Bling restrictions</a></li>
+            <li><a href="https://web.archive.org/web/20110605225248/http://www.themodernwarfare2.com/mw2/multiplayer/killstreaks/">The Modern Warfare 2 killstreak reward list</a></li>
+            <li><a href="https://web.archive.org/web/20170812202846/http://callofduty.wikia.com/wiki/Killstreak_reward#Call_of_Duty:_Modern_Warfare_2">Call of Duty Wiki’s archived killstreak selection rules</a></li>
+            <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=121528705">Steam community multiplayer guide</a></li>
+            <li><a href="https://web.archive.org/web/20160314124205/http://callofduty.wikia.com/wiki/Highrise">Highrise multiplayer map gallery</a></li>
+            <li><a href="assets/sources.json">Individual image sources</a></li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Modern Warfare 2 <span aria-hidden="true">/</span> 2009 Multiplayer</span>
+      <a href="#sources">Sources &amp; artwork</a>
+    </div>
+  </footer>
+  <div class="mobile-roll" id="mobile-roll" hidden>
+    <button class="roll-button" type="button" data-roll>
+      <span class="shuffle-icon" aria-hidden="true"><i></i><i></i></span>
+      <span class="roll-label"><span data-roll-label>Randomize class</span></span>
+    </button>
+  </div>
+
+  <template id="slot-template">
+    <article class="slot">
+      <div class="slot-head">
+        <span class="slot-label"></span>
+        <button class="lock-button" type="button" aria-pressed="false">
+          <span class="padlock" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="slot-content">
+        <img class="slot-art" alt="" width="300" height="180" hidden>
+        <div class="slot-text">
+          <div class="slot-selection">
+            <p class="slot-detail item-detail" hidden></p>
+            <p class="slot-value item-name"></p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

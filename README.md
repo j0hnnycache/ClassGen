@@ -1,6 +1,6 @@
 # ClassGen
 
-ClassGen rolls classes and killstreaks for the original Modern Warfare 2 (2009) multiplayer. Lock the slots you want to keep and reroll the rest. Bling fairness fills the available attachment slots on Bling Pro rolls, and killstreaks roll separately with three different kill requirements.
+ClassGen rolls classes and killstreaks for the original Modern Warfare 2 (2009) multiplayer. Lock the slots you want to keep and reroll the rest. Bling fairness fills the available attachment slots on Bling Pro rolls, and killstreaks roll separately with three different kill requirements. You can run the hosted version at [amburn.org](https://amburn.org/misc/mw2gen.html).
 
 ## Run it
 

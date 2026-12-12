@@ -104,15 +104,15 @@
     return card.element;
   }
 
-  function setLock(card, locked, busy, automatic = false) {
+  function setLock(card, locked, busy, reason = '') {
     const { element, button, name } = card;
     const label = name.toLowerCase();
     element.toggleAttribute('data-locked', locked);
-    element.toggleAttribute('data-auto-locked', automatic);
+    element.toggleAttribute('data-auto-locked', Boolean(reason));
     button.setAttribute('aria-pressed', String(locked));
-    button.setAttribute('aria-disabled', String(busy || automatic));
-    button.setAttribute('aria-label', automatic ? `${name} locked automatically by your other locks` : `Lock ${label}`);
-    button.title = automatic ? `${name} is held by your other locks` : `${locked ? 'Unlock' : 'Lock'} ${label}`;
+    button.setAttribute('aria-disabled', String(busy || Boolean(reason)));
+    button.setAttribute('aria-label', reason ? `${name} locked automatically by ${reason}` : `Lock ${label}`);
+    button.title = reason ? `${name} is held by ${reason}` : `${locked ? 'Unlock' : 'Lock'} ${label}`;
   }
 
   function setRollButton(button, label, busy, allLocked) {
@@ -128,7 +128,7 @@
     const allLocked = mw2.slots.every(slot => !current[slot.id] || isHeld(slot.id));
     for (const slot of mw2.slots) {
       const isAutoLocked = slot.id === 'perk1' && perkForced;
-      setLock(cards.get(slot.id), isHeld(slot.id), rolling, isAutoLocked);
+      setLock(cards.get(slot.id), isHeld(slot.id), rolling, isAutoLocked ? 'your other locks' : '');
     }
     for (const button of rollButtons) setRollButton(button, 'Randomize class', rolling, allLocked);
   }
@@ -201,8 +201,12 @@
     const clear = document.querySelector('#clear-killstreak-locks');
     const status = document.querySelector('#killstreak-announcer');
     const count = document.querySelector('#killstreak-lock-count');
+    const nukeMode = document.querySelector('#nuke-mode');
+    const tacticalNuke = pool.find(option => option.id === 'tactical-nuke');
     const held = new Set();
-    let streaks = ['uav', 'care-package', 'predator-missile'].map(id => pool.find(option => option.id === id));
+    const startingRewards = ['uav', 'care-package', nukeMode.checked ? tacticalNuke.id : 'predator-missile'];
+    let streaks = startingRewards.map(id => pool.find(option => option.id === id));
+    const last = streaks.length - 1;
     let busy = false;
 
     const slots = streaks.map((selected, index) => {
@@ -213,16 +217,25 @@
       return { index, slot, card };
     });
 
+    function streakIsHeld(index) {
+      return held.has(index) || (nukeMode.checked && index === last);
+    }
+
     function update() {
-      count.textContent = `${held.size} locked`;
+      const lockedCount = held.size + Number(nukeMode.checked && !held.has(last));
+      count.textContent = `${lockedCount} locked`;
       clear.disabled = busy || held.size === 0;
-      for (const { index, card } of slots) setLock(card, held.has(index), busy);
-      setRollButton(roll, 'Randomize killstreaks', busy, held.size === slots.length);
+      nukeMode.disabled = busy;
+      for (const { index, card } of slots) {
+        const reason = nukeMode.checked && index === last ? 'Nuke mode' : '';
+        setLock(card, streakIsHeld(index), busy, reason);
+      }
+      setRollButton(roll, 'Randomize killstreaks', busy, lockedCount === slots.length);
     }
 
     for (const { index, slot, card } of slots) {
       card.button.addEventListener('click', () => {
-        if (busy) return;
+        if (busy || (nukeMode.checked && index === last)) return;
         const wasLocked = held.delete(index);
         if (!wasLocked) held.add(index);
         update();
@@ -233,12 +246,22 @@
       if (busy) return;
       held.clear();
       update();
-      status.textContent = 'All killstreak slots unlocked.';
+      status.textContent = nukeMode.checked ? 'Manual killstreak locks cleared.' : 'All killstreak slots unlocked.';
+    });
+    nukeMode.addEventListener('change', () => {
+      if (nukeMode.checked && streaks[last] !== tacticalNuke) {
+        held.delete(last);
+        streaks[last] = tacticalNuke;
+        show(slots[last].card, tacticalNuke);
+      }
+      update();
+      status.textContent = nukeMode.checked ? 'Tactical Nuke locked as the last streak.' : 'Nuke mode off.';
     });
     roll.addEventListener('click', async () => {
-      if (busy || held.size === slots.length) return;
-      const next = mw2.rollKillstreaks(streaks.map((streak, index) => held.has(index) ? streak : undefined));
-      const unlocked = slots.filter(({ index }) => !held.has(index));
+      if (busy) return;
+      const unlocked = slots.filter(({ index }) => !streakIsHeld(index));
+      if (!unlocked.length) return;
+      const next = mw2.rollKillstreaks(streaks.map((streak, index) => streakIsHeld(index) ? streak : undefined));
       if (reducedMotion.matches) {
         for (const { index, card } of unlocked) show(card, next[index]);
       } else {

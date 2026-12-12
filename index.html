@@ -85,6 +85,14 @@
             <p>Roll three rewards at different kill counts.</p>
           </div>
           <div class="killstreak-actions">
+            <div class="fairness-setting nuke-setting">
+              <label>
+                <input id="nuke-mode" type="checkbox" aria-describedby="nuke-mode-tooltip">
+                Nuke mode
+              </label>
+              <button class="fairness-help" type="button" aria-label="About Nuke mode" aria-describedby="nuke-mode-tooltip">?</button>
+              <span class="fairness-tooltip" id="nuke-mode-tooltip" role="tooltip">Keep Tactical Nuke in the last slot at 25 kills. Turning this on replaces a different reward and its lock in that slot.</span>
+            </div>
             <div class="lock-tools">
               <span class="lock-total"><span class="padlock" aria-hidden="true"></span><span id="killstreak-lock-count">0 locked</span></span>
               <button class="clear-locks" id="clear-killstreak-locks" type="button" aria-label="Clear killstreak locks" disabled>Clear locks</button>

@@ -126,6 +126,13 @@ const mw2 = (() => {
     ['tactical-nuke', 'Tactical Nuke', 25],
   ].map(([id, name, kills]) => ({ id, name, kills, detail: `${kills} kills`, image: `assets/killstreaks/${id}.webp` }));
 
+  // A set is already in kill order, so a locked reward can stay in its slot.
+  const killstreakSets = killstreaks.flatMap(first =>
+    killstreaks.filter(second => second.kills > first.kills).flatMap(second =>
+      killstreaks.filter(third => third.kills > second.kills).map(third => [first, second, third]),
+    ),
+  );
+
   function canPair(first, second) {
     if (first.id === second.id || (first.group && first.group === second.group)) return false;
     const [akimbo, other] = first.id === 'akimbo' ? [first, second] : [second, first];
@@ -196,13 +203,8 @@ const mw2 = (() => {
   }
 
   function rollKillstreaks(held, random = Math.random) {
-    const usedKillCounts = new Set(held.filter(Boolean).map(streak => streak.kills));
-    return held.map(streak => {
-      if (streak) return streak;
-      const next = pick(killstreaks.filter(option => !usedKillCounts.has(option.kills)), random);
-      usedKillCounts.add(next.kills);
-      return next;
-    });
+    const eligibleSets = killstreakSets.filter(set => held.every((streak, index) => !streak || streak.id === set[index].id));
+    return [...pick(eligibleSets, random)];
   }
 
   function pickAttachments(sets, fillSlots, random) {

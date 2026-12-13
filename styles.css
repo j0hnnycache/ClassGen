@@ -83,9 +83,14 @@ button:disabled { cursor: default; }
   background: var(--tile);
 }
 
-.masthead { background: #201d18; border-bottom: 1px solid #474035; color: #f6eee0; }
+.masthead {
+  --masthead-height: 64px;
+  background: #201d18;
+  border-bottom: 1px solid #474035;
+  color: #f6eee0;
+}
 .masthead-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.masthead-inner { min-height: 64px; }
+.masthead-inner { min-height: var(--masthead-height); }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; white-space: nowrap; }
 .brand strong { font: 800 30px/.9 var(--heading); letter-spacing: .015em; }
 .brand-label {
@@ -97,25 +102,13 @@ button:disabled { cursor: default; }
   text-transform: uppercase;
 }
 
-.brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border: 1px solid #a1543a;
-  border-radius: 3px;
-  color: var(--flare);
+.brand-logo {
+  display: block;
+  flex: none;
+  width: var(--masthead-height);
+  height: var(--masthead-height);
+  object-fit: contain;
 }
-.brand-mark::before, .brand-mark::after {
-  content: '';
-  position: absolute;
-  background: currentColor;
-}
-.brand-mark::before { width: 19px; height: 1px; }
-.brand-mark::after { width: 1px; height: 19px; }
-.brand-mark span { position: relative; z-index: 1; width: 13px; height: 13px; border: 1px solid; border-radius: 50%; background: #201d18; }
-.brand-mark span::before { content: ''; position: absolute; inset: 4px; background: currentColor; border-radius: 50%; }
 
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
 .site-nav a {
@@ -515,7 +508,7 @@ h2 { font: 800 clamp(29px, 4vw, 38px)/1 var(--heading); letter-spacing: .015em; 
 }
 
 @media (max-width: 600px) {
-  .masthead-inner { min-height: 55px; }
+  .masthead { --masthead-height: 55px; }
   .brand-label, .site-nav a:first-child { display: none; }
   .site-nav { gap: 12px; }
   .site-nav a { font-size: 12px; }
@@ -573,6 +566,8 @@ h2 { font: 800 clamp(29px, 4vw, 38px)/1 var(--heading); letter-spacing: .015em; 
 
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 28px); }
+  .masthead-inner { gap: 8px; }
+  .site-nav span[aria-hidden='true'] { display: none; }
   .game-label, .lock-total { font-size: 9px; }
   .lock-tools { gap: 5px; }
   .clear-locks { padding-left: 6px; font-size: 11px; }

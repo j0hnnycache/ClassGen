@@ -102,20 +102,12 @@ button:disabled { cursor: default; }
   text-transform: uppercase;
 }
 
-.brand-logo-frame {
+.brand-logo {
+  display: block;
   flex: none;
   width: var(--masthead-height);
   height: var(--masthead-height);
-  padding: 2px;
-  border: 1px solid #8c5239;
-  border-radius: 3px;
-  background: #2a221b;
-}
-
-.brand-logo {
-  display: block;
-  width: 100%;
-  height: 100%;
+  padding: 3px;
   object-fit: contain;
   filter: contrast(.8) brightness(1.16) saturate(1.2);
 }
